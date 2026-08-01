@@ -17,6 +17,15 @@ export const metadata: Metadata = {
     description:
       "Mega combos, main meals, proteins, sides, soups & swallows, sandwiches, salads and drinks.",
     url: `${site.url}/menu`,
+    /* Overriding openGraph replaces the parent block entirely, so the image
+       has to be restated or the page shares with no preview picture. */
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    title: `Menu · ${site.name}`,
+    description:
+      "Mega combos, main meals, proteins, sides, soups & swallows, sandwiches, salads and drinks.",
+    images: ["/brand/og-image.png"],
   },
 };
 
@@ -34,8 +43,7 @@ export default function MenuPage() {
         eyebrow="Our menu"
         title={
           <>
-            Everything we cook,
-            <br />
+            Everything we cook,<br />
             <span className="text-gradient-ember italic">plainly priced</span>
           </>
         }

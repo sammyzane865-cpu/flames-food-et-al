@@ -10,7 +10,19 @@ export const metadata: Metadata = {
   description:
     "Photographs from the Flames Food Et Al kitchen, dining room and catered events across Lagos.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: `Gallery · ${site.name}`, url: `${site.url}/gallery` },
+  openGraph: {
+    title: `Gallery · ${site.name}`,
+    description:
+      "Photographs from the Flames Food Et Al kitchen and catered events across Lagos.",
+    url: `${site.url}/gallery`,
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    title: `Gallery · ${site.name}`,
+    description:
+      "Photographs from the Flames Food Et Al kitchen and catered events across Lagos.",
+    images: ["/brand/og-image.png"],
+  },
 };
 
 export default function GalleryPage() {

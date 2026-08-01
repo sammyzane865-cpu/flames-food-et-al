@@ -89,17 +89,20 @@ export default function ContactPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-2.5 sm:flex-row">
+                {/* Side by side rather than stacked — two identical pills
+                    directly above each other are easy to mis-tap, since thumbs
+                    travel vertically when scrolling. */}
+                <div className="flex gap-3">
                   <Button asChild size="lg" variant="success" className="flex-1">
                     <a href={orderNowLink} target="_blank" rel="noopener noreferrer">
                       <WhatsAppIcon className="size-5" />
-                      Message on WhatsApp
+                      WhatsApp
                     </a>
                   </Button>
                   <Button asChild size="lg" variant="outline" className="flex-1">
                     <a href={`tel:${site.phone.tel}`}>
                       <Phone className="size-4" />
-                      Call now
+                      Call
                     </a>
                   </Button>
                 </div>

@@ -37,6 +37,25 @@ export function MenuBrowser() {
     [filter, normalised],
   );
 
+  /** Everything matching the search, before the category filter is applied —
+      so the chip counts tell you where your results actually are. */
+  const matchingQuery = React.useMemo(
+    () =>
+      menu.filter(
+        (item) =>
+          !normalised ||
+          item.name.toLowerCase().includes(normalised) ||
+          item.description.toLowerCase().includes(normalised),
+      ),
+    [normalised],
+  );
+
+  const countIn = (id: Filter) =>
+    id === "all"
+      ? matchingQuery.length
+      : matchingQuery.filter((item) => item.category === id).length;
+
+  const searching = normalised.length > 0;
   const activeCategory = categories.find((category) => category.id === filter);
 
   const reset = () => {
@@ -48,28 +67,45 @@ export function MenuBrowser() {
     <div>
       {/* Category filter + search */}
       <div className="border-b border-border pb-5">
-        <div className="relative mx-auto max-w-xl">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search the menu…"
-            aria-label="Search the menu"
-            className="h-12 w-full rounded-full border border-border bg-white pr-10 pl-11 text-sm transition-colors focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 focus-visible:outline-none"
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-3 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+        <div className="mx-auto max-w-xl">
+          {/* The icons are positioned against this wrapper only — keeping the
+              result count outside it stops them being dragged off-centre. */}
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search the menu…"
+              aria-label="Search the menu"
+              /* The browser adds its own clear button to search inputs, which
+                 would sit alongside ours. Hidden so there is only one. */
+              className="h-12 w-full rounded-full border border-border bg-white pr-11 pl-11 text-sm transition-colors focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/15 focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <X className="size-4" />
+              </button>
+            ) : null}
+          </div>
+
+          {searching ? (
+            <p
+              aria-live="polite"
+              className="mt-3 text-center text-sm text-muted-foreground"
             >
-              <X className="size-3.5" />
-            </button>
+              {matchingQuery.length === 0
+                ? "No dishes match that search"
+                : `${matchingQuery.length} ${matchingQuery.length === 1 ? "dish" : "dishes"} match “${query.trim()}”`}
+            </p>
           ) : null}
         </div>
 
@@ -82,7 +118,7 @@ export function MenuBrowser() {
             active={filter === "all"}
             onClick={() => setFilter("all")}
             label="All"
-            count={menu.length}
+            count={countIn("all")}
           />
           {categories.map((category) => (
             <FilterChip
@@ -90,13 +126,17 @@ export function MenuBrowser() {
               active={filter === category.id}
               onClick={() => setFilter(category.id)}
               label={category.name}
-              count={menu.filter((item) => item.category === category.id).length}
+              count={countIn(category.id)}
             />
           ))}
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm text-muted-foreground">
+      <div
+        className={`mt-6 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm text-muted-foreground ${
+          searching ? "hidden" : "flex"
+        }`}
+      >
         <span className="inline-flex items-center gap-2">
           <Truck className="size-4 text-brand" aria-hidden />
           {site.delivery.areas}
@@ -111,7 +151,7 @@ export function MenuBrowser() {
         <span>{site.delivery.note}</span>
       </div>
 
-      {activeCategory ? (
+      {activeCategory && !searching ? (
         <motion.p
           key={activeCategory.id}
           initial={{ opacity: 0, y: 8 }}

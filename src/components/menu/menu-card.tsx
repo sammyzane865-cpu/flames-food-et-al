@@ -66,8 +66,10 @@ export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }
         </p>
 
         {item.variants ? (
+          /* Full width, split evenly — the old fit-content pill overflowed the
+             card in the two-up mobile grid and clipped the Large option. */
           <div
-            className="mt-3 inline-flex w-fit rounded-full bg-muted p-1 sm:mt-4"
+            className="mt-3 flex w-full rounded-full bg-muted p-1 sm:mt-4"
             role="radiogroup"
             aria-label={`${item.name} size`}
           >
@@ -78,15 +80,15 @@ export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }
                 role="radio"
                 aria-checked={variant === option.label}
                 onClick={() => setVariant(option.label)}
-                className={`rounded-full px-2.5 py-1 text-xs font-medium transition-all duration-300 sm:px-4 sm:py-1.5 sm:text-sm ${
+                className={`flex-1 rounded-full px-2 py-1.5 text-xs font-medium transition-colors duration-200 sm:px-3 sm:text-sm ${
                   variant === option.label
                     ? "bg-white text-ink shadow-soft"
                     : "text-muted-foreground hover:text-ink"
                 }`}
               >
-                {option.label}
+                <span className="block leading-tight">{option.label}</span>
                 <span
-                  className={`ml-1 text-[0.65rem] tabular-nums sm:ml-1.5 sm:text-xs ${
+                  className={`block text-[0.65rem] leading-tight tabular-nums sm:text-xs ${
                     variant === option.label
                       ? "text-muted-foreground"
                       : "text-muted-foreground/70"
