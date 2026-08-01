@@ -3,6 +3,24 @@
  * Update this file and the whole website follows.
  */
 
+/**
+ * Where this deployment actually lives.
+ *
+ * Prefers the real domain once NEXT_PUBLIC_SITE_URL is set. Until then it falls
+ * back to the Vercel URL, so Open Graph images and social previews resolve to
+ * something that exists rather than a domain nobody has bought yet.
+ */
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+
+  const vercel =
+    process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ??
+    process.env.NEXT_PUBLIC_VERCEL_URL;
+  if (vercel) return `https://${vercel}`;
+
+  return "http://localhost:3000";
+}
+
 export interface ScheduleEntry {
   label: string;
   /** JS weekday numbers, 0 = Sunday. */
@@ -19,7 +37,7 @@ export const site = {
   descriptor: "food • drinks • grills",
   description:
     "Flames Food Et Al is a premium Nigerian restaurant in Ikosi Ketu, Lagos — smoky party jollof, rich native soups, grills, and full-service outdoor, corporate and social catering. Order in minutes on WhatsApp.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://flamesrestaurant.com",
+  url: resolveSiteUrl(),
 
   phone: {
     /** Human readable, as the client gave it */

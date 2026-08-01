@@ -94,7 +94,7 @@ export function Hero() {
               animate={introDone ? { y: "0%" } : { y: "115%" }}
               transition={{ duration: 0.85, delay: 0.18, ease: EASE }}
             >
-              The Secret is in
+              The Secret is in{" "}
             </motion.span>
           </span>
           <span className="block overflow-hidden pb-[0.12em]">

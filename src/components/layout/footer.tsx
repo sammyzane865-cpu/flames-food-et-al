@@ -32,7 +32,7 @@ export function Footer() {
             />
             <p className="mt-5 max-w-xs leading-relaxed text-white/65">
               {site.tagline} Nigerian cooking done properly — dining in, packed to go,
-              and catered at scale across Lagos.
+              and catered at scale, with delivery nationwide.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
