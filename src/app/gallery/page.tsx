@@ -39,8 +39,7 @@ export default function GalleryPage() {
         eyebrow="Gallery"
         title={
           <>
-            Plates, people
-            <br />
+            Plates, people<br />
             and <span className="text-gradient-ember italic">proper parties</span>
           </>
         }

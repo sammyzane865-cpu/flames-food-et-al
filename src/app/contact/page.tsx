@@ -55,8 +55,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Come and eat,
-            <br />
+            Come and eat,<br />
             or <span className="text-gradient-ember italic">let us come to you</span>
           </>
         }

@@ -98,8 +98,7 @@ export default function CateringPage() {
         eyebrow="Catering"
         title={
           <>
-            Catering that carries
-            <br />
+            Catering that carries<br />
             <span className="text-gradient-ember italic">the whole room</span>
           </>
         }
