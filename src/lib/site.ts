@@ -60,14 +60,15 @@ export const site = {
     },
   },
 
-  /** Google Maps */
+  /** Google Maps — coordinates taken from the restaurant's own listing pin. */
   maps: {
     embed:
-      "https://www.google.com/maps?q=Flames+Food+Restaurant,+Ogunnaike+Ave,+off+Adekunle+Banjo+Avenue,+Ikosi+Ketu,+Ikeja+105102,+Lagos,+Nigeria&output=embed",
+      "https://maps.google.com/maps?q=Flames+Food+Restaurant,+Ogunnaike+Ave,+Ikosi+Ketu,+Lagos&ll=6.6116094,3.3737907&z=17&output=embed",
+    /** Exact coordinates, so directions never resolve to a similar address. */
     directions:
-      "https://www.google.com/maps/dir/?api=1&destination=Flames+Food+Restaurant,+Ogunnaike+Ave,+off+Adekunle+Banjo+Avenue,+Ikosi+Ketu,+Ikeja+105102,+Lagos,+Nigeria",
-    /** Approximate coordinates for Ikosi Ketu, Lagos — refine with the exact pin when available */
-    geo: { latitude: 6.5847, longitude: 3.3894 },
+      "https://www.google.com/maps/dir/?api=1&destination=6.6116094,3.3737907",
+    listing: "https://maps.app.goo.gl/vWizhNVXk5vDoFNM9",
+    geo: { latitude: 6.6116094, longitude: 3.3737907 },
   },
 
   socials: {

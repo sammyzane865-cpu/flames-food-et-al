@@ -196,8 +196,7 @@ The WhatsApp number is set in one place: `site.phone.whatsapp` in `src/lib/site.
 
 - [x] Domain confirmed: flamesrestaurant.com. Set `NEXT_PUBLIC_SITE_URL` to it on the host.
 - [ ] Replace watermarked/third-party photos with the client's own photography.
-- [ ] Confirm the exact Google Maps pin — `site.maps.geo` currently holds approximate
-      Ikosi Ketu coordinates. Drop the real pin, copy the lat/long, and update it.
+- [x] Google Maps pin confirmed from the restaurant's own listing (6.6116094, 3.3737907).
 - [x] Opening hours confirmed: Mon–Sat 9am–9pm, Sunday closed.
 - [x] Delivery confirmed: nationwide, fee by distance, no minimum order.
 - [x] Socials confirmed: @flamesfood_et_al and the TikTok account.
