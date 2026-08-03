@@ -6,13 +6,28 @@
 export interface GalleryImage {
   id: string;
   caption: string;
-  category: "Food" | "Combos" | "Soups" | "Grills";
+  category: "Food" | "Combos" | "Soups" | "Grills" | "Packs";
   /** Controls the masonry row span. */
   aspect: "tall" | "wide" | "square";
   src?: string;
 }
 
 export const galleryImages: GalleryImage[] = [
+  /* The client's own photographs — these lead the gallery. */
+  {
+    id: "g-lunch-packs",
+    caption: "Single packs, boxed and ready to go",
+    category: "Packs",
+    aspect: "wide",
+    src: "/images/gallery/lunch-packs.jpg",
+  },
+  {
+    id: "g-native-soup",
+    caption: "Native soup, packed to take away",
+    category: "Soups",
+    aspect: "tall",
+    src: "/images/gallery/native-soup.jpg",
+  },
   {
     id: "g-jollof",
     caption: "Smokey party jollof rice",
@@ -141,6 +156,13 @@ export const galleryImages: GalleryImage[] = [
   },
 ];
 
-export const galleryCategories = ["All", "Food", "Combos", "Soups", "Grills"] as const;
+export const galleryCategories = [
+  "All",
+  "Packs",
+  "Food",
+  "Combos",
+  "Soups",
+  "Grills",
+] as const;
 
 export type GalleryCategory = (typeof galleryCategories)[number];
