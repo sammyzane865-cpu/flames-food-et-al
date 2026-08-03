@@ -97,6 +97,24 @@ export function cateringQuoteLink(enquiry: CateringEnquiry = {}): string {
   return waLink(message);
 }
 
+/** Bulk stews are sold by the litre and quoted per order. */
+export function bulkStewLink(name: string, litres: string, price: number): string {
+  return waLink(
+    [
+      `Hello ${site.name},`,
+      `I'd like to order bulk ${name}.`,
+      ``,
+      `Size: ${litres} litres`,
+      `Price listed: ${formatNaira(price)}`,
+      ``,
+      `Delivery date: `,
+      `Delivery address: `,
+      ``,
+      `Please confirm availability. Thank you.`,
+    ].join("\n"),
+  );
+}
+
 export interface ContactMessage {
   name: string;
   phone: string;

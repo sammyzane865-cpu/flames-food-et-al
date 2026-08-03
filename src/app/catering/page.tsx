@@ -17,6 +17,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { CateringForm } from "@/components/catering/catering-form";
+import { BulkStews } from "@/components/catering/bulk-stews";
 import { BreadcrumbSchema } from "@/components/shared/structured-data";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/shared/brand-icons";
@@ -181,6 +182,21 @@ export default function CateringPage() {
               </RevealItem>
             ))}
           </RevealGroup>
+        </div>
+      </section>
+
+      {/* Bulk stews */}
+      <section className="py-20 lg:py-28">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Bulk soups & sauces"
+            title="Stews by the litre"
+            description="Cooked in volume and packed to keep. Choose a container size to see the price for each stew."
+          />
+
+          <Reveal className="mx-auto mt-12 max-w-3xl lg:mt-16">
+            <BulkStews />
+          </Reveal>
         </div>
       </section>
 
