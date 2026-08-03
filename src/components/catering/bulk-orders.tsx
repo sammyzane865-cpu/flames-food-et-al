@@ -95,11 +95,20 @@ export function BulkOrders() {
       </div>
 
       <ul className="mt-8 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-white">
-        {active.items.map((item) => {
+        {active.items.map((item, index) => {
           const price = item.prices[size];
           return (
-            <li
+            <motion.li
               key={`${group}-${item.id}`}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4, margin: "0px 0px -40px 0px" }}
+              transition={{
+                duration: 0.4,
+                /* Rows land in quick succession rather than one long cascade. */
+                delay: Math.min(index * 0.025, 0.2),
+                ease: "easeOut",
+              }}
               className="flex items-center justify-between gap-3 p-4 transition-colors hover:bg-brand-soft/40 sm:p-5"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -128,7 +137,7 @@ export function BulkOrders() {
                   <WhatsAppIcon className="size-4" />
                 </a>
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ul>

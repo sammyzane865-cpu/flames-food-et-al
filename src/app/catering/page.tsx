@@ -16,6 +16,7 @@ import {
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
+import { ParallaxLayer } from "@/components/shared/parallax";
 import { CateringForm } from "@/components/catering/catering-form";
 import { BulkOrders } from "@/components/catering/bulk-orders";
 import { BreadcrumbSchema } from "@/components/shared/structured-data";
@@ -118,7 +119,15 @@ export default function CateringPage() {
       </PageHero>
 
       {/* Services */}
-      <section className="py-20 lg:py-28">
+      <section className="relative isolate overflow-hidden py-20 lg:py-28">
+        <ParallaxLayer
+          speed={0.18}
+          className="pointer-events-none absolute inset-0 -z-10"
+        >
+          <div className="absolute -top-24 right-[-10rem] size-[30rem] rounded-full bg-brand-soft blur-[120px]" />
+          <div className="absolute bottom-[-14rem] left-[-8rem] size-[26rem] rounded-full bg-gold/20 blur-[130px]" />
+        </ParallaxLayer>
+
         <div className="container-page">
           <SectionHeading
             eyebrow="What we cater"
@@ -126,7 +135,10 @@ export default function CateringPage() {
             description="Every service below is quoted individually — you only pay for what your event actually needs."
           />
 
-          <RevealGroup className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-14 lg:grid-cols-3">
+          <RevealGroup
+            stagger={0.07}
+            className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-14 lg:grid-cols-3"
+          >
             {services.map(({ icon: Icon, title, copy }) => (
               <RevealItem
                 key={title}
@@ -156,14 +168,22 @@ export default function CateringPage() {
 
       {/* Process */}
       <section className="relative isolate overflow-hidden surface-ink py-20 text-white noise lg:py-28">
-        <div className="container-page">
+        <ParallaxLayer speed={0.28} className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-32 left-1/3 size-[34rem] rounded-full bg-brand/20 blur-[140px]" />
+          <div className="absolute right-[-10rem] bottom-[-12rem] size-[26rem] rounded-full bg-gold/12 blur-[120px]" />
+        </ParallaxLayer>
+
+        <div className="container-page relative">
           <SectionHeading
             tone="dark"
             eyebrow="How it works"
             title="Three steps, no paperwork marathon"
           />
 
-          <RevealGroup className="mt-10 grid gap-3 sm:gap-6 lg:mt-14 lg:grid-cols-3">
+          <RevealGroup
+            stagger={0.1}
+            className="mt-10 grid gap-3 sm:gap-6 lg:mt-14 lg:grid-cols-3"
+          >
             {process.map(({ icon: Icon, step, title, copy }) => (
               <RevealItem
                 key={step}
@@ -185,8 +205,15 @@ export default function CateringPage() {
         </div>
       </section>
 
-      {/* Bulk stews */}
-      <section className="py-20 lg:py-28">
+      {/* Bulk orders */}
+      <section className="relative isolate overflow-hidden py-20 lg:py-28">
+        <ParallaxLayer
+          speed={0.15}
+          className="pointer-events-none absolute inset-0 -z-10"
+        >
+          <div className="absolute top-1/4 left-[-10rem] size-[28rem] rounded-full bg-brand-soft blur-[130px]" />
+        </ParallaxLayer>
+
         <div className="container-page">
           <SectionHeading
             eyebrow="Bulk orders"

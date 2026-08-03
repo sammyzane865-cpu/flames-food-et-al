@@ -13,20 +13,13 @@ export interface GalleryImage {
 }
 
 export const galleryImages: GalleryImage[] = [
-  /* The client's own photographs — these lead the gallery. */
+  /* The client's own photography leads the gallery. */
   {
     id: "g-lunch-packs",
     caption: "Single packs, boxed and ready to go",
     category: "Packs",
     aspect: "wide",
     src: "/images/gallery/lunch-packs.jpg",
-  },
-  {
-    id: "g-native-soup",
-    caption: "Native soup, packed to take away",
-    category: "Soups",
-    aspect: "tall",
-    src: "/images/gallery/native-soup.jpg",
   },
   {
     id: "g-jollof",
