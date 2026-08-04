@@ -152,11 +152,11 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-[2rem] border border-border bg-white">
               {/* So people know what they're looking for when they arrive */}
               <DishVisual
-                name="The Flames Food Et Al shopfront"
-                seed="contact-shopfront"
-                src="/images/gallery/shopfront.jpg"
+                name="Jollof, coconut rice, chicken and plantain, packed"
+                seed="contact-food"
+                src="/images/gallery/packs-close.jpg"
                 rounded="rounded-none"
-                className="aspect-[4/3] w-full"
+                className="aspect-[16/11] w-full"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
               <div className="flex items-start gap-4 p-7 sm:p-9">

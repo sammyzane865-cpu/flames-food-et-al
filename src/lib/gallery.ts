@@ -15,13 +15,6 @@ export interface GalleryImage {
 export const galleryImages: GalleryImage[] = [
   /* The client's own photography leads the gallery. */
   {
-    id: "g-shopfront",
-    caption: "The shopfront on Ogunnaike Avenue",
-    category: "Restaurant",
-    aspect: "square",
-    src: "/images/gallery/shopfront.jpg",
-  },
-  {
     id: "g-dining-room",
     caption: "The dining room",
     category: "Restaurant",
