@@ -14,7 +14,7 @@ export function GalleryStrip() {
       <div className="container-page">
         <SectionHeading
           eyebrow="The gallery"
-          title="A look inside the kitchen"
+          title="A look into the dining area"
           description="Plates, people and events — a small sample of what we do every week."
         />
 

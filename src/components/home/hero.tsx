@@ -116,7 +116,7 @@ export function Hero() {
           animate={introDone ? "show" : "hidden"}
           className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
         >
-          Fresh Nigerian Meals &amp; Premium Catering Services
+          Fresh Nigerian and Intercontinental Meals &amp; Premium Catering Services
         </motion.p>
 
         <motion.div
