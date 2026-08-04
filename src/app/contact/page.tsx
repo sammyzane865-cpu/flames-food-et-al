@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ContactForm } from "@/components/contact/contact-form";
+import { DishVisual } from "@/components/shared/dish-visual";
 import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { TikTokIcon, WhatsAppIcon } from "@/components/shared/brand-icons";
 import { BreadcrumbSchema } from "@/components/shared/structured-data";
@@ -148,8 +149,17 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal from="left" className="space-y-8 lg:sticky lg:top-28">
-            <div className="rounded-[2rem] border border-border bg-white p-7 sm:p-9">
-              <div className="flex items-start gap-4">
+            <div className="overflow-hidden rounded-[2rem] border border-border bg-white">
+              {/* So people know what they're looking for when they arrive */}
+              <DishVisual
+                name="The Flames Food Et Al shopfront"
+                seed="contact-shopfront"
+                src="/images/gallery/shopfront.jpg"
+                rounded="rounded-none"
+                className="aspect-[4/3] w-full"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+              <div className="flex items-start gap-4 p-7 sm:p-9">
                 <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
                   <MapPin className="size-5" aria-hidden />
                 </span>

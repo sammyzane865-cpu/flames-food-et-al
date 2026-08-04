@@ -6,7 +6,7 @@
 export interface GalleryImage {
   id: string;
   caption: string;
-  category: "Food" | "Combos" | "Soups" | "Grills" | "Packs";
+  category: "Food" | "Combos" | "Soups" | "Grills" | "Packs" | "Restaurant";
   /** Controls the masonry row span. */
   aspect: "tall" | "wide" | "square";
   src?: string;
@@ -15,11 +15,46 @@ export interface GalleryImage {
 export const galleryImages: GalleryImage[] = [
   /* The client's own photography leads the gallery. */
   {
+    id: "g-shopfront",
+    caption: "The shopfront on Ogunnaike Avenue",
+    category: "Restaurant",
+    aspect: "square",
+    src: "/images/gallery/shopfront.jpg",
+  },
+  {
+    id: "g-dining-room",
+    caption: "The dining room",
+    category: "Restaurant",
+    aspect: "wide",
+    src: "/images/gallery/dining-room.jpg",
+  },
+  {
+    id: "g-serving-counter",
+    caption: "Today's servings on the hot counter",
+    category: "Restaurant",
+    aspect: "wide",
+    src: "/images/gallery/serving-counter.jpg",
+  },
+  {
     id: "g-lunch-packs",
     caption: "Single packs, boxed and ready to go",
     category: "Packs",
     aspect: "wide",
     src: "/images/gallery/lunch-packs.jpg",
+  },
+  {
+    id: "g-hot-counter",
+    caption: "Rice, beans, stew and plantain, ready to serve",
+    category: "Restaurant",
+    aspect: "wide",
+    src: "/images/gallery/hot-counter.jpg",
+  },
+  {
+    id: "g-front-counter",
+    caption: "The front counter and chilled drinks",
+    category: "Restaurant",
+    aspect: "wide",
+    src: "/images/gallery/front-counter.jpg",
   },
   {
     id: "g-jollof",
@@ -151,6 +186,7 @@ export const galleryImages: GalleryImage[] = [
 
 export const galleryCategories = [
   "All",
+  "Restaurant",
   "Packs",
   "Food",
   "Combos",
