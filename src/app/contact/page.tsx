@@ -169,9 +169,8 @@ export default function ContactPage() {
                     {site.legalName}
                     <br />
                     {site.address.street},<br />
-                    {site.address.area}, {site.address.city} {site.address.postalCode},
-                    <br />
-                    {site.address.state}, {site.address.country}
+                    {site.address.area},<br />
+                    {site.address.locality}, {site.address.state}
                   </address>
                   <Button asChild variant="outline" size="sm" className="mt-5">
                     <a

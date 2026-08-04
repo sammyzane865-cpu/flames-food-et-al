@@ -48,15 +48,20 @@ export const site = {
     whatsapp: "2348028437466",
   },
 
+  /**
+   * Full address as confirmed by the client. Ogunnaike Avenue sits in
+   * Shangisha / Magodo Phase II, which falls inside the Ikosi-Ketu LCDA —
+   * which is why earlier versions naming only "Ikosi Ketu" looked wrong
+   * against a map pin in Magodo. Both were right; the middle was missing.
+   */
   address: {
-    street: "Ogunnaike Ave, off Adekunle Banjo Avenue",
-    area: "Ikosi Ketu",
-    city: "Ikeja",
-    postalCode: "105102",
+    street: "Ogunnaike Avenue, by the Adekunle Banjo Avenue junction",
+    area: "Shangisha, Magodo Phase II",
+    locality: "Ikosi-Ketu LCDA",
     state: "Lagos",
     country: "Nigeria",
     get full() {
-      return `${this.street}, ${this.area}, ${this.city} ${this.postalCode}, ${this.state}, ${this.country}`;
+      return `${this.street}, ${this.area}, ${this.locality}, ${this.state}, ${this.country}`;
     },
   },
 

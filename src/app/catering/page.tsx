@@ -284,8 +284,8 @@ export default function CateringPage() {
                   </p>
                   <address className="mt-1 leading-relaxed text-muted-foreground not-italic">
                     {site.address.street},<br />
-                    {site.address.area}, {site.address.city} {site.address.postalCode},{" "}
-                    {site.address.state}
+                    {site.address.area},<br />
+                    {site.address.locality}, {site.address.state}
                   </address>
                 </div>
               </div>

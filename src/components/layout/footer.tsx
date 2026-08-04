@@ -105,9 +105,8 @@ export function Footer() {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
                 <address className="not-italic leading-relaxed">
                   {site.address.street},<br />
-                  {site.address.area}, {site.address.city} {site.address.postalCode},
-                  <br />
-                  {site.address.state}, {site.address.country}
+                  {site.address.area},<br />
+                  {site.address.locality}, {site.address.state}
                 </address>
               </li>
               <li className="flex gap-3">

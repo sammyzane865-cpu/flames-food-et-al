@@ -22,8 +22,7 @@ export function RestaurantSchema() {
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.street}, ${site.address.area}`,
-      addressLocality: site.address.city,
-      postalCode: site.address.postalCode,
+      addressLocality: site.address.locality,
       addressRegion: site.address.state,
       addressCountry: "NG",
     },
