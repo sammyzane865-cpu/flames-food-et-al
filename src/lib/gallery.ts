@@ -36,6 +36,20 @@ export const galleryImages: GalleryImage[] = [
     src: "/images/gallery/serving-counter.jpg",
   },
   {
+    id: "g-packs-close",
+    caption: "Jollof, coconut rice, chicken and plantain, packed",
+    category: "Packs",
+    aspect: "tall",
+    src: "/images/gallery/packs-close.jpg",
+  },
+  {
+    id: "g-packs-batch",
+    caption: "A batch of packs going out",
+    category: "Packs",
+    aspect: "wide",
+    src: "/images/gallery/packs-batch.jpg",
+  },
+  {
     id: "g-lunch-packs",
     caption: "Single packs, boxed and ready to go",
     category: "Packs",

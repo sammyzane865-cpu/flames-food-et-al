@@ -19,6 +19,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/shared/reveal";
 import { ParallaxLayer } from "@/components/shared/parallax";
 import { CateringForm } from "@/components/catering/catering-form";
 import { BulkOrders } from "@/components/catering/bulk-orders";
+import { DishVisual } from "@/components/shared/dish-visual";
 import { BreadcrumbSchema } from "@/components/shared/structured-data";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/shared/brand-icons";
@@ -202,6 +203,22 @@ export default function CateringPage() {
               </RevealItem>
             ))}
           </RevealGroup>
+        </div>
+      </section>
+
+      {/* Proof of scale */}
+      <section className="pb-4 lg:pb-8">
+        <div className="container-page">
+          <Reveal className="overflow-hidden rounded-[2rem] border border-border">
+            <DishVisual
+              name="A batch of lunch packs ready to go out"
+              seed="catering-batch"
+              src="/images/gallery/packs-batch.jpg"
+              rounded="rounded-none"
+              className="aspect-[16/9] w-full"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
+          </Reveal>
         </div>
       </section>
 
