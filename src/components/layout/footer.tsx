@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Instagram, MapPin, Phone } from "lucide-react";
+import { Clock, Facebook, Instagram, MapPin, Phone } from "lucide-react";
 import { TikTokIcon, WhatsAppIcon } from "@/components/shared/brand-icons";
 import { navLinks, site } from "@/lib/site";
 import { openingRows } from "@/lib/opening-hours";
@@ -43,6 +43,15 @@ export function Footer() {
                 className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-all hover:border-brand hover:bg-brand hover:text-white"
               >
                 <Instagram className="size-4" />
+              </a>
+              <a
+                href={site.socials.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Facebook — ${site.socials.facebook.handle}`}
+                className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white"
+              >
+                <Facebook className="size-4" />
               </a>
               <a
                 href={site.socials.tiktok.url}

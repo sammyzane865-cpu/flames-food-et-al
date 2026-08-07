@@ -32,7 +32,11 @@ export function RestaurantSchema() {
       longitude: site.maps.geo.longitude,
     },
     openingHours: site.hoursSchema,
-    sameAs: [site.socials.instagram.url, site.socials.tiktok.url],
+    sameAs: [
+      site.socials.instagram.url,
+      site.socials.tiktok.url,
+      site.socials.facebook.url,
+    ],
     hasMenu: {
       "@type": "Menu",
       name: `${site.name} Menu`,

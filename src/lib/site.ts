@@ -82,8 +82,13 @@ export const site = {
       url: "https://www.instagram.com/flamesfood_et_al",
     },
     tiktok: {
+      handle: "@flamesfoodrestaurant",
+      url: "https://www.tiktok.com/@flamesfoodrestaurant",
+    },
+    facebook: {
       handle: "Flames Food Et Al",
-      url: "https://www.tiktok.com/@bolaadebayo852",
+      /* Share link — swap for the page's own URL once we have it. */
+      url: "https://www.facebook.com/share/1CHViBjGGM/",
     },
   },
 

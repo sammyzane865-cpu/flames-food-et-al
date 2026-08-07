@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   ArrowUpRight,
   Clock,
+  Facebook,
   Instagram,
   Mail,
   MapPin,
@@ -39,6 +40,12 @@ const socials = [
     label: "TikTok",
     value: site.socials.tiktok.handle,
     href: site.socials.tiktok.url,
+  },
+  {
+    icon: Facebook,
+    label: "Facebook",
+    value: site.socials.facebook.handle,
+    href: site.socials.facebook.url,
   },
 ];
 
