@@ -61,7 +61,7 @@ export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }
         <h3 className="font-display text-base leading-snug sm:text-xl sm:leading-tight">
           {item.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:line-clamp-none sm:text-sm">
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:text-sm">
           {item.description}
         </p>
 
