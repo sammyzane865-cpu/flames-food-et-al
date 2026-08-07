@@ -36,10 +36,22 @@ const socials = [
     href: site.socials.instagram.url,
   },
   {
+    icon: Instagram,
+    label: "Instagram",
+    value: site.socials.instagramSecond.handle,
+    href: site.socials.instagramSecond.url,
+  },
+  {
     icon: TikTokIcon,
     label: "TikTok",
     value: site.socials.tiktok.handle,
     href: site.socials.tiktok.url,
+  },
+  {
+    icon: TikTokIcon,
+    label: "TikTok",
+    value: site.socials.tiktokSecond.handle,
+    href: site.socials.tiktokSecond.url,
   },
   {
     icon: Facebook,
@@ -121,7 +133,7 @@ export default function ContactPage() {
               <div className="flex h-full flex-col gap-3">
                 {socials.map(({ icon: Icon, label, value, href }) => (
                   <a
-                    key={label}
+                    key={value}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"

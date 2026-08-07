@@ -76,12 +76,25 @@ export const site = {
     geo: { latitude: 6.6116094, longitude: 3.3737907 },
   },
 
+  /**
+   * She runs two accounts on each platform: the "et al" pair and a second
+   * "restaurant" pair. The footer links only the primaries to keep it clean;
+   * the contact page lists every account.
+   */
   socials: {
     instagram: {
       handle: "@flamesfood_et_al",
       url: "https://www.instagram.com/flamesfood_et_al",
     },
+    instagramSecond: {
+      handle: "@flamesfood_restaurant",
+      url: "https://www.instagram.com/flamesfood_restaurant",
+    },
     tiktok: {
+      handle: "Flames Food Et Al",
+      url: "https://www.tiktok.com/@bolaadebayo852",
+    },
+    tiktokSecond: {
       handle: "@flamesfoodrestaurant",
       url: "https://www.tiktok.com/@flamesfoodrestaurant",
     },
