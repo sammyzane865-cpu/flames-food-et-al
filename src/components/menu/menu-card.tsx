@@ -8,11 +8,19 @@ import { Button } from "@/components/ui/button";
 import { DishVisual } from "@/components/shared/dish-visual";
 import { useCart } from "@/components/cart/cart-provider";
 import type { MenuItem } from "@/lib/menu";
-import { formatNaira } from "@/lib/utils";
+import { cn, formatNaira } from "@/lib/utils";
 
 export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }) {
   const { add, lines, setQuantity } = useCart();
   const [variant, setVariant] = React.useState(item.variants?.[0]?.label ?? null);
+  const [expanded, setExpanded] = React.useState(false);
+
+  /**
+   * Long descriptions are clamped on phones so the two-up grid stays scannable,
+   * with a tap to open them. Measuring the rendered height would be exact but
+   * needs a layout pass; character count is close enough and avoids the flicker.
+   */
+  const isLong = item.description.length > 90;
 
   const price =
     item.variants?.find((option) => option.label === variant)?.price ?? item.price;
@@ -61,9 +69,24 @@ export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }
         <h3 className="font-display text-base leading-snug sm:text-xl sm:leading-tight">
           {item.name}
         </h3>
-        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:text-sm">
+        <p
+          className={cn(
+            "mt-1.5 text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:text-sm",
+            isLong && !expanded && "line-clamp-2 sm:line-clamp-none",
+          )}
+        >
           {item.description}
         </p>
+        {isLong ? (
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            aria-expanded={expanded}
+            className="mt-1 w-fit text-[0.7rem] font-semibold text-brand transition-colors hover:text-brand-strong sm:hidden"
+          >
+            {expanded ? "Show less" : "Read more"}
+          </button>
+        ) : null}
 
         {item.variants ? (
           /* Full width, split evenly — the old fit-content pill overflowed the
