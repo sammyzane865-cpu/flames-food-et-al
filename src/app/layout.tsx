@@ -70,7 +70,11 @@ export const metadata: Metadata = {
     images: ["/brand/og-image.png"],
   },
   icons: {
-    icon: "/icon.png",
+    /* Google wants a square favicon well above 48px for search results. */
+    icon: [
+      { url: "/icon.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
     apple: "/apple-icon.png",
   },
   robots: {
