@@ -35,6 +35,7 @@ export function MenuCard({ item, index = 0 }: { item: MenuItem; index?: number }
       name: variant ? `${item.name} (${variant})` : item.name,
       price,
       category: item.category,
+      packed: item.packed,
     });
 
   return (

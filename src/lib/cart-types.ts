@@ -5,4 +5,6 @@ export interface CartLine {
   price: number;
   quantity: number;
   category: string;
+  /** True when the dish already comes in its own container. */
+  packed?: boolean;
 }

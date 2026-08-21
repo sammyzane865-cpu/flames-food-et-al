@@ -24,20 +24,31 @@ import { formatNaira } from "@/lib/utils";
 import { site } from "@/lib/site";
 
 export function CartSheet() {
-  const { lines, isOpen, setOpen, setQuantity, remove, total, clear, markSent } =
-    useCart();
+  const {
+    lines,
+    isOpen,
+    setOpen,
+    setQuantity,
+    remove,
+    subtotal,
+    packs,
+    packagingTotal,
+    total,
+    clear,
+    markSent,
+  } = useCart();
 
   const [customerName, setCustomerName] = React.useState("");
   const [phoneNumber, setPhoneNumber] = React.useState("");
   const [deliveryAddress, setDeliveryAddress] = React.useState("");
   const [note, setNote] = React.useState("");
 
-  const href = orderLink(lines, total, {
-    customerName,
-    phoneNumber,
-    deliveryAddress,
-    note,
-  });
+  const href = orderLink(
+    lines,
+    total,
+    { customerName, phoneNumber, deliveryAddress, note },
+    packs,
+  );
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
@@ -167,7 +178,22 @@ export function CartSheet() {
 
         {lines.length > 0 ? (
           <SheetFooter className="space-y-4">
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-baseline justify-between text-sm">
+              <span className="text-muted-foreground">Subtotal</span>
+              <span className="tabular-nums">{formatNaira(subtotal)}</span>
+            </div>
+            {packs > 0 ? (
+              <div className="flex items-baseline justify-between text-sm">
+                <span className="text-muted-foreground">
+                  {site.packaging.label} ×{packs}
+                  <span className="ml-1 text-xs opacity-70">
+                    ({site.packaging.portionsPerPack} portions per pack)
+                  </span>
+                </span>
+                <span className="tabular-nums">{formatNaira(packagingTotal)}</span>
+              </div>
+            ) : null}
+            <div className="flex items-baseline justify-between border-t border-border pt-3">
               <span className="text-sm text-muted-foreground">Total</span>
               <span className="font-display text-3xl tabular-nums">
                 {formatNaira(total)}

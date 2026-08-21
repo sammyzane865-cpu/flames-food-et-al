@@ -28,6 +28,8 @@ export interface MenuItem {
   image?: string;
   /** Bottled drinks are shot on white, so they're contained rather than cropped. */
   fit?: "cover" | "contain";
+  /** Comes in its own container, so it doesn't count towards takeaway packs. */
+  packed?: boolean;
   featured?: boolean;
   tags?: string[];
 }
@@ -97,6 +99,7 @@ export const menu: MenuItem[] = [
     featured: true,
     tags: ["Serves 3", "Signature"],
     image: "/images/menu/jollof-feast-box.jpg",
+    packed: true,
   },
   {
     id: "spaghetti-boost-combo",
@@ -108,6 +111,7 @@ export const menu: MenuItem[] = [
     featured: true,
     tags: ["Serves 3"],
     image: "/images/menu/spaghetti-boost-combo.jpg",
+    packed: true,
   },
   {
     id: "sumptuous-ewa-agoyin",
@@ -119,6 +123,7 @@ export const menu: MenuItem[] = [
     featured: true,
     tags: ["Serves 2"],
     image: "/images/menu/sumptuous-ewa-agoyin.jpg",
+    packed: true,
   },
   {
     id: "yam-egg-delight",
@@ -127,6 +132,7 @@ export const menu: MenuItem[] = [
     price: 4500,
     category: "mega-combos",
     image: "/images/menu/yam-egg-delight.jpg",
+    packed: true,
   },
   {
     id: "plantain-paradise",
@@ -136,6 +142,7 @@ export const menu: MenuItem[] = [
     price: 6500,
     category: "mega-combos",
     image: "/images/menu/plantain-paradise.jpg",
+    packed: true,
   },
 
   /* -------------------------------- MAIN MEALS ------------------------------ */

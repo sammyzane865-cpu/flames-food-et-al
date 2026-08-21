@@ -36,6 +36,7 @@ export function buildOrderMessage(
   lines: CartLine[],
   total: number,
   details: CheckoutDetails = {},
+  packs = 0,
 ): string {
   const items = lines
     .map(
@@ -50,6 +51,13 @@ export function buildOrderMessage(
     ``,
     `Items:`,
     items,
+    ...(packs > 0
+      ? [
+          `• ${site.packaging.label} ×${packs} — ${formatNaira(
+            packs * site.packaging.price,
+          )}`,
+        ]
+      : []),
     ``,
     `Total: ${formatNaira(total)}`,
     ``,
@@ -66,8 +74,9 @@ export function orderLink(
   lines: CartLine[],
   total: number,
   details?: CheckoutDetails,
+  packs = 0,
 ): string {
-  return waLink(buildOrderMessage(lines, total, details));
+  return waLink(buildOrderMessage(lines, total, details, packs));
 }
 
 export interface CateringEnquiry {

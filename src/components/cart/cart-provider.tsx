@@ -3,10 +3,16 @@
 import * as React from "react";
 import { toast } from "sonner";
 import type { CartLine } from "@/lib/cart-types";
+import { site } from "@/lib/site";
 
 interface CartContextValue {
   lines: CartLine[];
   count: number;
+  /** Food only, before packaging. */
+  subtotal: number;
+  /** How many takeaway packs the food portions need. */
+  packs: number;
+  packagingTotal: number;
   total: number;
   isOpen: boolean;
   setOpen: (open: boolean) => void;
@@ -171,12 +177,27 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const dismissPending = React.useCallback(() => setPendingSince(null), []);
 
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const total = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
+
+  /**
+   * Bottled drinks need no container, and some combos already come in their
+   * own box — neither counts towards the takeaway packs.
+   */
+  const portions = lines
+    .filter((line) => line.category !== "drinks" && !line.packed)
+    .reduce((sum, line) => sum + line.quantity, 0);
+
+  const packs = Math.ceil(portions / site.packaging.portionsPerPack);
+  const packagingTotal = packs * site.packaging.price;
+  const total = subtotal + packagingTotal;
 
   const value = React.useMemo<CartContextValue>(
     () => ({
       lines,
       count,
+      subtotal,
+      packs,
+      packagingTotal,
       total,
       isOpen,
       setOpen,
@@ -192,6 +213,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [
       lines,
       count,
+      subtotal,
+      packs,
+      packagingTotal,
       total,
       isOpen,
       add,

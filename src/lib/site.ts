@@ -127,6 +127,18 @@ export const site = {
   /** IANA zone the restaurant actually trades in. */
   timeZone: "Africa/Lagos",
 
+  /**
+   * Takeaway packaging. One pack costs ₦300 and holds up to four portions,
+   * so eight portions needs two packs. Portions combine across dishes — two
+   * fried rice and two jollof fill a single pack. Bottled drinks and the
+   * combos are excluded, the combos because their price already covers it.
+   */
+  packaging: {
+    price: 300,
+    portionsPerPack: 4,
+    label: "Takeaway packs",
+  },
+
   /** Confirmed with the client — shown on the menu page and in the cart. */
   delivery: {
     areas: "Nationwide across Nigeria",
